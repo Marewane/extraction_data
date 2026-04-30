@@ -1,0 +1,15 @@
+PFE_Invoice_Extraction/
+├── data/
+│   ├── raw/                # Original images from 'training_data'
+│   ├── processed/          # Labeled JSONs from 'dataset_total_only'
+│   └── ocr_results/        # JSON files from your OCR engine
+├── model/
+│   └── total_extractor/    # Contents of 'checkpoint-1000' (bin/safetensors, config.json)
+├── src/
+│   ├── __init__.py
+│   ├── vision_engine.py    # Image preprocessing and EasyOCR logic
+│   ├── processor.py       # Data normalization and LayoutLM tokenization
+│   └── extractor.py        # Final inference and Max-Price heuristic logic
+├── main.py                 # The "One-Click" entry point for the system
+├── requirements.txt        # List of libraries (torch, transformers, easyocr, etc.)
+└── .gitignore              # To prevent uploading large data to GitHub

@@ -1,54 +1,35 @@
 import os
-import time
 from src.vision_engine import extract_invoice_data
 from src.processor import prepare_for_brain
 from src.extractor import run_inference
 
-def process_single_image(image_path):
-    """Handles the pipeline for one image."""
-    try:
-        ocr_results = extract_invoice_data(image_path)
-        if not ocr_results:
-            return "OCR Failed"
-            
-        encoding = prepare_for_brain(ocr_results)
-        result = run_inference(encoding)
-        return result
-    except Exception as e:
-        return f"Error"
-
 def main():
-    raw_folder = os.path.join("data", "raw")
-    
-    if not os.path.exists(raw_folder):
-        print(f"Error: Folder {raw_folder} not found.")
+    # You can change this to any image in your data/raw/ folder
+    image_name = "X51009453804.jpg" 
+    image_path = os.path.join("data", "raw", image_name)
+
+    if not os.path.exists(image_path):
+        print(f"Error: Image {image_path} not found.")
         return
 
-    # Get all JPG files in the folder
-    images = [f for f in os.listdir(raw_folder) if f.endswith('.jpg')]
+    print(f"--- Starting Extraction for {image_name} ---")
     
-    if not images:
-        print("No images found in data/raw/")
-        return
+    try:
+        # 1. OCR Stage
+        ocr_results = extract_invoice_data(image_path)
+        
+        # 2. Preprocessing Stage
+        encoding = prepare_for_brain(ocr_results)
+        
+        # 3. AI Inference Stage
+        result = run_inference(encoding)
+        
+        print("\n" + "="*30)
+        print(f"FINAL TOTAL: {result} RM")
+        print("="*30)
 
-    print(f"\n🚀 Starting Mass Extraction for {len(images)} receipts...\n")
-    print("-" * 50)
-    print(f"{'FILENAME':<20} | {'PREDICTED TOTAL':<20}")
-    print("-" * 50)
-
-    start_time = time.time()
-
-    # Process up to 10 images as a quick test (remove [:10] to do all 600+)
-    for image_name in images[:10]:
-        image_path = os.path.join(raw_folder, image_name)
-        result = process_single_image(image_path)
-        print(f"{image_name:<20} | {result:<20} RM")
-
-    end_time = time.time()
-    
-    print("-" * 50)
-    print(f" Processing complete in {end_time - start_time:.2f} seconds.")
-    print(f" Average speed: {(end_time - start_time) / min(len(images), 10):.2f} seconds per image.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
     main()

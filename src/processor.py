@@ -8,6 +8,8 @@ def prepare_for_brain(ocr_results):
     """
     Normalizes bounding boxes and tokenizes text for LayoutLM.
     """
+
+    # [{"text": "TOTAL", "bbox": [[120, 400], [180, 400], [180, 420], [120, 420]]}, ...]
     words = [item['text'] for item in ocr_results]
     boxes = []
 

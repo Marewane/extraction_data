@@ -2,7 +2,7 @@ import cv2
 import easyocr
 
 # Initialize reader once globally to save memory
-reader = easyocr.Reader(['en'], gpu=False) # Change to gpu=True if you have an NVIDIA GPU
+reader = easyocr.Reader(['en'], gpu=True) # Change to gpu=True if you have an NVIDIA GPU
 
 def extract_invoice_data(image_path):
     """

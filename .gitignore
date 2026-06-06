@@ -11,10 +11,7 @@ model/total_extractor/*.pth
 model/total_extractor/*.bin
 
 # --- Data Folder ---
-# We keep the folders but ignore the hundreds of images/JSONs
-data/raw/*
-data/processed/*
-data/ocr_results/*
+# Files are tracked via Git LFS (see .gitattributes)
 
 # --- Python & Cache ---
 __pycache__/
